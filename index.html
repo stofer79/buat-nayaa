@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Naya ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:black;
+    color:#00ff41;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.btn-awal{
+    padding:18px 35px;
+    font-size:22px;
+    font-weight:bold;
+    border:none;
+    border-radius:12px;
+    background:#00ff41;
+    cursor:pointer;
+    box-shadow:0 0 20px #00ff41;
+}
+
+.terminal{
+    width:850px;
+    max-width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    border:2px solid #00ff41;
+    border-radius:10px;
+    padding:20px;
+    background:rgba(0,0,0,0.9);
+    box-shadow:0 0 25px #00ff41;
+}
+
+#text{
+    white-space:pre-line;
+    line-height:1.8;
+}
+
+.cursor{
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+#btn{
+    display:none;
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#00ff41;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.pesan{
+    display:none;
+    margin-top:25px;
+    color:white;
+    line-height:1.8;
+    font-size:18px;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+    <div id="halamanAwal">
+        <button class="btn-awal" onclick="mulai()">
+            Hai Naya klik ya ❤️
+        </button>
+    </div>
+
+    <div class="terminal" id="terminal" style="display:none;">
+
+        <div id="text"></div>
+        <span class="cursor">█</span>
+
+        <br>
+
+        <button id="btn" onclick="bukaPesan()">
+            BUKA PESAN RAHASIA
+        </button>
+
+        <div class="pesan" id="pesan">
+
+❤️ AKSES BERHASIL ❤️
+
+<br><br>
+
+Mungkin ini cuma website sederhana,
+tapi ada alasan kenapa aku membuatnya.
+
+<br><br>
+
+Dari sekian banyak orang yang aku kenal,
+entah kenapa kamu selalu jadi orang yang paling sering muncul di pikiranku.
+
+<br><br>
+
+Kadang hal kecil dari kamu bisa membuat hariku terasa lebih baik.
+Bahkan notifikasi darimu saja sudah cukup membuatku tersenyum.
+
+<br><br>
+
+Terima kasih karena tanpa sadar
+kamu sudah menjadi salah satu bagian terbaik dari hariku. 😊❤️
+
+<br><br>
+
+Waktu pertama kali lihat kamu,
+nggak tahu kenapa rasanya jadi pengen kenal lebih dekat lagi.
+
+<br><br>
+
+Mungkin sederhana,
+tapi kamu berhasil bikin hariku lebih menyenangkan.
+
+<br><br>
+
+Apalagi kalau dikasih pap cantiknya,
+bukan lagi menyenangkan,
+tapi sangat" menyenangkan wkwk 😊
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function mulai(){
+
+    document.getElementById("halamanAwal").style.display="none";
+
+    document.getElementById("terminal").style.display="block";
+
+    ketikBaris();
+}
+
+const lines = [
+
+"> Menghubungkan ke server...",
+"> Memindai data...",
+"> Mencari orang spesial...",
+"> Target ditemukan...",
+"> Nama : NAYA ❤️",
+"",
+"> Analisis selesai.",
+"> Tingkat spesial : 100%",
+"> Status : Membuat seseorang tersenyum setiap hari walau kenalnya baru 2 hari wkwk 😊",
+"",
+"> Klik tombol untuk membuka data rahasia."
+
+];
+
+let text = document.getElementById("text");
+let index = 0;
+
+function ketikBaris(){
+
+    if(index >= lines.length){
+
+        document.getElementById("btn").style.display="inline-block";
+        return;
+    }
+
+    let line = lines[index];
+    let char = 0;
+
+    let interval = setInterval(()=>{
+
+        text.innerHTML += line.charAt(char);
+
+        char++;
+
+        if(char >= line.length){
+
+            clearInterval(interval);
+
+            text.innerHTML += "\n";
+
+            index++;
+
+            setTimeout(ketikBaris,400);
+        }
+
+    },35);
+
+}
+
+function bukaPesan(){
+
+    document.getElementById("pesan").style.display="block";
+
+}
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const size = 14;
+const columns = canvas.width / size;
+
+const drops = [];
+
+for(let i=0;i<columns;i++){
+    drops[i]=1;
+}
+
+function draw(){
+
+    ctx.fillStyle="rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ff41";
+    ctx.font=size+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+
+        const char = chars[Math.floor(Math.random()*chars.length)];
+
+        ctx.fillText(
+            char,
+            i*size,
+            drops[i]*size
+        );
+
+        if(
+            drops[i]*size > canvas.height &&
+            Math.random() > 0.975
+        ){
+            drops[i]=0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw,35);
+
+</script>
+
+</body>
+</html>
